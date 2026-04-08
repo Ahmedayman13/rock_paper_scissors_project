@@ -10,40 +10,62 @@ function getComputerChoice(){
     }
     return randomNum; 
 }
-function  getHumanChoice(){
-    zaza = prompt('choose sth',"");
-    return zaza.toLowerCase();
-}
-
-function playGame(){
-        let humanScore = 0;
-        let computerScore = 0;
-    for (let i = 0 ; i < 5 ; i++){
-    let humanSelection = getHumanChoice();
-    let computerSelection = getComputerChoice();
-    playRound(humanSelection, computerSelection);
-}
-    
+let humanScore = 0;
+let computerScore = 0;
 function playRound(humanChoice,computerChoice){
+    
+    computerChoice=getComputerChoice()
+    humanChoice=choice;
     
 if (humanChoice === computerChoice ){
      console.log(`Its's a tie! You both chose ${humanChoice}`);
 }
 else if ((humanChoice === 'scissors' && computerChoice === 'paper') || (humanChoice === 'rock' && computerChoice === 'scissors') || (humanChoice === 'paper' && computerChoice === 'rock') ) {
-    humanScore++ ;
     console.log(`You win! ${humanChoice} beats ${computerChoice}`);
+    humanScore++;
 }else {
-    computerScore++;
-    console.log(`You lost! ${computerChoice} beats ${humanChoice}`)
+    console.log(`You lost! ${computerChoice} beats ${humanChoice}`);
+    computerScore++
 }
-}
-console.log(`Final Score -> You: ${humanScore} | Computer: ${computerScore}`);
-if (humanScore > computerScore){
-    console.log('CONGRATULATIONS! You won the game!')
-} else if(humanScore < computerScore) {
-    console.log('GAME OVER! You lost the game')
-} else console.log('It`s a DRAW!!!')
+div.textContent=`Final Score -> You: ${humanScore} | Computer: ${computerScore}`
+if (humanScore==5) {
+    div.textContent += "You Won!!!"
+    humanScore=0
+    computerScore=0
+} else if (computerScore == 5) {
+    div.textContent += 'yOU LOST';
+    humanScore=0
+    computerScore=0
+
+    
 }
 
 
-playGame()
+}
+
+let choice=""
+const paper = document.createElement("button");
+const scissors = document.createElement("button");
+const rock = document.createElement("button");
+paper.textContent= "Paper";
+rock.textContent= "Rock";
+scissors.textContent= "Scissors";
+document.body.append(paper,rock,scissors);
+paper.addEventListener("click",() => {
+    choice="paper"
+    playRound()
+});
+scissors.addEventListener("click",() => {
+    choice="scissors"
+    playRound()
+});
+rock.addEventListener("click",() => {
+    choice="rock"
+    playRound()
+});
+let div = document.createElement("div");
+document.body.appendChild(div);
+
+
+
+
